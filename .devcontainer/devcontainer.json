@@ -1,0 +1,12 @@
+{
+  "name": "God's Eye View",
+  "forwardPorts": [4173],
+  "portsAttributes": {
+    "4173": {
+      "label": "God's Eye View",
+      "visibility": "public",
+      "onAutoForward": "notify"
+    }
+  },
+  "postStartCommand": "bash .devcontainer/start.sh"
+}
