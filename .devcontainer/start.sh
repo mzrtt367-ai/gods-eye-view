@@ -21,5 +21,8 @@ if [ ! -d node_modules ]; then
   npm ci >/tmp/gev-npm.log 2>&1
 fi
 
-export GEV_ALLOWED_HOSTS="${CODESPACE_NAME}-4173.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}"
-nohup npm run dev >/tmp/gev-dev.log 2>&1 &
+HOST_NAME="${CODESPACE_NAME:-codespace}-4173.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}"
+export GEV_ALLOWED_HOSTS="$HOST_NAME"
+setsid nohup npm run dev >/tmp/gev-dev.log 2>&1 < /dev/null &
+disown 2>/dev/null || true
+exit 0
